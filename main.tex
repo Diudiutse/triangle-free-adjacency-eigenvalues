@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\qmin}{q_{\min}}
+\allowdisplaybreaks[2]
+
+\title{The sum of the largest and smallest adjacency eigenvalues\\
+of triangle-free graphs}
+\author{Dongxiu Cai, Zhengbo Chen and Xiao-Dong Zhang%
+\thanks{Corresponding author. Email: \texttt{xiaodong@sjtu.edu.cn}.}\\[0.35em]
+\small School of Mathematical Sciences, MOE-LSC, SHL-MAC\\
+\small Shanghai Jiao Tong University, 800 Dongchuan Road, Shanghai 200240, P.R.~China}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that for every finite simple triangle-free graph \(G\) on \(n\ge 1\)
+vertices, the sum of the largest and smallest adjacency eigenvalues is at most
+\(7n/50\), as conjectured by Abiad, Kumar and Pragada. Equality holds precisely
+for balanced blow-ups of the Higman--Sims graph. The proof applies the sharp
+signless Laplacian bound to blow-ups whose part sizes are chosen by maximizing
+a quadratic form.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05C50. Secondary 05C35.
+
+\section{Introduction}
+
+Let \(G\) be a finite simple graph on \(n\ge1\) vertices, with adjacency
+matrix \(A_G\) and eigenvalues \(\lambda_1(A_G)\ge\cdots\ge\lambda_n(A_G)\).
+The sum \(\lambda_1(A_G)+\lambda_n(A_G)\) is called the spectral bipartiteness
+of \(G\)~\cite{AKP}. Brandt~\cite{Brandt} conjectured that this sum is at most
+\(4n/25\) for regular triangle-free graphs. Balogh et al.~\cite{BCLNV}
+proved a stronger bound of \(15n/94\) in the regular case as a consequence
+of a bound on the least signless Laplacian eigenvalue.
+
+For general triangle-free graphs, Csikv\'ari~\cite[Theorem~1.1]{Csikvari}
+proved the upper bound \((3-2\sqrt{2})n\), which
+Yip~\cite[Corollary~3.5]{Yip} subsequently improved slightly.
+Csikv\'ari~\cite[Theorem~1.3]{Csikvari} also proved the sharp bound \(7n/50\)
+for strongly regular triangle-free graphs, with equality exactly for the
+Higman--Sims graph. Abiad et al.
+proposed the conjecture that \(\lambda_1(A_G)+\lambda_n(A_G)\le 7n/50\)
+for every triangle-free graph \(G\) on \(n\) vertices~\cite[Conjecture~7.1(ii)]{AKP}.
+
+A \emph{blow-up} of \(G\) replaces each vertex \(i\) by a possibly empty
+independent set \(C_i\), with the \(C_i\) disjoint and at least one nonempty.
+Vertices in distinct parts \(C_i,C_j\) are adjacent exactly when
+\(\{i,j\}\in E(G)\). The blow-up is \emph{balanced} if all parts have
+the same size.
+
+The main aim of this paper is to prove the following theorem.
+
+\begin{theorem}\label{thm:adjacency}
+For every finite simple triangle-free graph \(G\) on \(n\ge 1\) vertices,
+\begin{equation}\label{eq:goal}
+\lambda_1(A_G)+\lambda_n(A_G)\le \frac{7}{50}n,
+\end{equation}
+with equality if and only if \(G\) is isomorphic to a balanced blow-up
+of the Higman--Sims graph.
+\end{theorem}
+
+For a graph \(H\), let \(D_H\) be the diagonal matrix of vertex degrees
+and write \(\qmin(H)\) for the least eigenvalue of the signless Laplacian
+\(Q_H=D_H+A_H\). For regular graphs, \(\qmin(H)\) equals the spectral
+bipartiteness. The proof of Theorem~\ref{thm:adjacency} uses the following
+theorem, whose upper bound was proved by Cai, Chen, and
+Zhang~\cite[Theorem~1]{CCZ}.
+
+\begin{theorem}[{\cite[Theorem~1]{CCZ-revised}}]\label{thm:signless}
+For every finite simple triangle-free graph \(H\) on \(n\ge 1\) vertices,
+\(\qmin(H)\le 7n/50\), with equality if and only if \(H\) is isomorphic
+to a balanced blow-up of the Higman--Sims graph.
+\end{theorem}
+
+To apply Theorem~\ref{thm:signless} to the adjacency eigenvalue sum of \(G\),
+we construct blow-ups of \(G\) from a probability vector that maximizes
+a quadratic form on \(V(G)\).
+
+\section{Proof of Theorem~\ref{thm:adjacency}}
+
+All vectors are real column vectors, and \(I\) denotes the identity
+matrix of the size required by the expression in which it appears.
+
+\begin{proof}[Proof of Theorem~\ref{thm:adjacency}]
+Fix \(G\), write \(V=V(G)\), and set \(A=A_G\).
+Define
+\begin{equation}\label{eq:maximum}
+m=\max\left\{
+\boldsymbol{x}^{\mathsf T}(A+\lambda_n(A)I)\boldsymbol{x}:
+\boldsymbol{x}\in\mathbb R^V,\ x_i\ge 0\ (i\in V),\
+\sum_{i\in V}x_i=1
+\right\}.
+\end{equation}
+The objective is continuous and its domain is compact and nonempty.
+The Perron--Frobenius theorem gives \(\lambda_1(A)\ge|\lambda_n(A)|\)
+and a nonzero nonnegative eigenvector of \(A\) for \(\lambda_1(A)\).
+Normalize it to a vector \(\boldsymbol p\) with \(\sum_{i\in V}p_i=1\).
+Then
+\begin{align}
+m
+&\ge \boldsymbol p^{\mathsf T}(A+\lambda_n(A)I)\boldsymbol p
+&&\text{(by \eqref{eq:maximum})}\notag\\
+&=(\lambda_1(A)+\lambda_n(A))\sum_{i\in V}p_i^2
+&&\text{(since \(A\boldsymbol p=\lambda_1(A)\boldsymbol p\))}\notag\\
+&\ge\frac{\lambda_1(A)+\lambda_n(A)}{n}
+&&\text{(by Cauchy--Schwarz).}\label{eq:lower}
+\end{align}
+We will show \(m\le 7/50\) by applying Theorem~\ref{thm:signless}
+to blow-ups with part proportions approaching a maximizer in
+\eqref{eq:maximum}.
+
+Let \(\boldsymbol w\) be a maximizer in \eqref{eq:maximum}, and set
+\(S=\{i\in V:w_i>0\}\). For distinct \(i,j\in S\) and
+\(|t|<\min\{w_i,w_j\}\), the vector
+\(\boldsymbol w+t(\boldsymbol e_i-\boldsymbol e_j)\) belongs to
+the domain of \eqref{eq:maximum}, where \(\boldsymbol e_i\) denotes
+the \(i\)-th coordinate vector. The objective at that vector is
+\begin{align*}
+&\bigl(\boldsymbol w+t(\boldsymbol e_i-\boldsymbol e_j)\bigr)^{\mathsf T}
+ (A+\lambda_n(A)I)\bigl(\boldsymbol w+t(\boldsymbol e_i-\boldsymbol e_j)\bigr)\\
+&\quad=m+2t(\boldsymbol e_i-\boldsymbol e_j)^{\mathsf T}
+(A+\lambda_n(A)I)\boldsymbol w\\
+&\qquad\quad+t^2(\boldsymbol e_i-\boldsymbol e_j)^{\mathsf T}
+(A+\lambda_n(A)I)(\boldsymbol e_i-\boldsymbol e_j).
+\end{align*}
+Since this polynomial has a maximum at \(t=0\) in the indicated
+interval, its linear coefficient is zero. Hence the coordinates of
+\((A+\lambda_n(A)I)\boldsymbol w\) on \(S\) are equal. This also holds if
+\(|S|=1\). For every \(i\in S\),
+\begin{align}
+\bigl((A+\lambda_n(A)I)\boldsymbol w\bigr)_i
+&=\sum_{j\in S} w_j\bigl((A+\lambda_n(A)I)\boldsymbol w\bigr)_j
+&&\text{(equal coordinates and \(\sum_{j\in S}w_j=1\))}\notag\\
+&=\boldsymbol w^{\mathsf T}(A+\lambda_n(A)I)\boldsymbol w
+&&\text{(since \(w_j=0\) off \(S\))}\notag\\
+&=m.
+\label{eq:stationary}
+\end{align}
+
+For each positive integer \(r\), put
+\[
+N_r=\sum_{j\in V}\lceil r w_j\rceil,\qquad
+u_i^{(r)}=\frac{\lceil r w_i\rceil}{N_r}
+=\frac{\lceil r w_i\rceil/r}{\sum_{j\in V}\lceil r w_j\rceil/r}
+\xrightarrow[r\to\infty]{} \frac{w_i}{\sum_{j\in V}w_j}=w_i
+\qquad(i\in V).
+\]
+Then \(u_i^{(r)}>0\) exactly for \(i\in S\).
+Fix \(\varepsilon>0\) and choose \(r\) such that
+\[
+|u_i^{(r)}-w_i|\le \frac{\varepsilon}{n+|\lambda_n(A)|}
+\qquad\text{for every }i\in V.
+\]
+For every \(i\in V\),
+\begin{align}
+&\bigl(A(\boldsymbol u^{(r)}-\boldsymbol w)\bigr)_i
+     +\lambda_n(A)(u_i^{(r)}-w_i)\notag\\
+&\quad=\sum_{j\in V} A_{ij}(u_j^{(r)}-w_j)
+     +\lambda_n(A)(u_i^{(r)}-w_i)\notag\\
+&\quad\ge -\frac{\deg_G(i)+|\lambda_n(A)|}{n+|\lambda_n(A)|}\,\varepsilon
+&&\text{(by the choice of \(r\))}\notag\\
+&\quad\ge-\varepsilon.
+\label{eq:weight-error}
+\end{align}
+
+Let \(H_r\) be the blow-up of \(G\) with parts \(C_i\) of sizes
+\(|C_i|=N_r u_i^{(r)}=\lceil r w_i\rceil\) for every \(i\in V\).
+Then \(|V(H_r)|=\sum_{i\in V}|C_i|=N_r\). Any triangle in \(H_r\)
+would use three distinct parts and give a triangle in \(G\).
+Hence \(H_r\) is triangle-free.
+
+For any column vector \(\boldsymbol z\) on \(V(H_r)\), we have
+\begin{align*}
+&\boldsymbol z^{\mathsf T}\frac{Q_{H_r}}{N_r}\boldsymbol z\\
+&\quad=\frac{1}{N_r}\sum_{\{a,b\}\in E(H_r)}(z_a+z_b)^2
+&&\text{(by the definition of \(Q_{H_r}\))}\\
+&\quad=\frac{1}{N_r}\sum_{\{i,j\}\in E(G)}
+       \sum_{a\in C_i}\sum_{b\in C_j}(z_a+z_b)^2
+&&\text{(by the blow-up definition)}\\
+&\quad=\sum_{i\in V}(A\boldsymbol u^{(r)})_i\sum_{a\in C_i}z_a^2\\
+&\qquad\quad+\frac{2}{N_r}\sum_{\{i,j\}\in E(G)}
+             \left(\sum_{a\in C_i}z_a\right)
+             \left(\sum_{b\in C_j}z_b\right)
+&&\text{(expanding and grouping by parts)}\\
+&\quad\ge\sum_{i\in V}(A\boldsymbol u^{(r)})_i\sum_{a\in C_i}z_a^2
+       +\frac{\lambda_n(A)}{N_r}\sum_{i\in V}
+             \left(\sum_{a\in C_i}z_a\right)^2
+&&\text{(by the Rayleigh bound)}\\
+&\quad\ge\sum_{i\in V}(A\boldsymbol u^{(r)})_i\sum_{a\in C_i}z_a^2\\
+&\qquad\quad+\frac{\lambda_n(A)}{N_r}\sum_{i\in V}|C_i|\sum_{a\in C_i}z_a^2
+&&\text{(Cauchy--Schwarz, \(\lambda_n(A)\le0\))}\\
+&\quad=\sum_{i\in V}\bigl((A\boldsymbol u^{(r)})_i+\lambda_n(A)u_i^{(r)}\bigr)
+        \sum_{a\in C_i}z_a^2
+&&\text{(since \(|C_i|=N_r u_i^{(r)}\))}\\
+&\quad=\sum_{i\in S}\bigl((A\boldsymbol u^{(r)})_i+\lambda_n(A)u_i^{(r)}\bigr)
+        \sum_{a\in C_i}z_a^2
+&&\text{(\(|C_i|\ge1\) exactly when \(i\in S\))}\\
+&\quad\ge\sum_{i\in S}\bigl((A\boldsymbol w)_i+\lambda_n(A)w_i-\varepsilon\bigr)
+        \sum_{a\in C_i}z_a^2
+&&\text{(by \eqref{eq:weight-error})}\\
+&\quad=\sum_{i\in S}(m-\varepsilon)\sum_{a\in C_i}z_a^2
+&&\text{(by \eqref{eq:stationary})}\\
+&\quad=(m-\varepsilon)\|\boldsymbol z\|^2.
+\end{align*}
+As \(\boldsymbol z\) was arbitrary, the Rayleigh principle and
+Theorem~\ref{thm:signless} give
+\[
+m-\varepsilon\le \frac{\qmin(H_r)}{N_r}\le \frac{7}{50}.
+\]
+Letting \(\varepsilon\) tend to zero and using \eqref{eq:lower} gives
+\begin{equation}\label{eq:upper}
+\frac{\lambda_1(A)+\lambda_n(A)}{n}\le m\le\frac{7}{50}.
+\end{equation}
+This proves \eqref{eq:goal}.
+
+To prove necessity in the equality statement, suppose that
+\(\lambda_1(A)+\lambda_n(A)=7n/50\). By \eqref{eq:lower} and \eqref{eq:upper},
+equality holds in Cauchy--Schwarz in \eqref{eq:lower}. Thus
+\(p_i=1/n\) for every \(i\in V\). For every \(i\in V\),
+\[
+\frac{\deg_G(i)}{n}
+=(A\boldsymbol p)_i
+=\lambda_1(A)p_i
+=\frac{\lambda_1(A)}{n}.
+\]
+Hence \(G\) is regular. For a regular graph of degree \(d\), we have
+\(\lambda_1(A)=d\) and \(Q_G=dI+A\). Therefore
+\begin{equation}\label{eq:regular}
+\qmin(G)=d+\lambda_n(A)=\lambda_1(A)+\lambda_n(A).
+\end{equation}
+By Theorem~\ref{thm:signless},
+\(G\) is isomorphic to a balanced blow-up of the Higman--Sims graph.
+
+Conversely, if \(G\) is a balanced blow-up of the Higman--Sims graph, then
+\(G\) is regular and \(\qmin(G)=7n/50\) by Theorem~\ref{thm:signless}.
+Equation~\eqref{eq:regular} then gives
+equality in \eqref{eq:goal}. This finishes the proof.
+\end{proof}
+
+\section*{Statement on the use of generative AI tools}
+
+The authors used GPT-6.2 Sol in the preparation of this work,
+including the development of proof arguments, the checking of
+intermediate steps, and the drafting and revision of the manuscript and its
+LaTeX source. All mathematical results, arguments, and proofs were
+independently reviewed and verified by the authors, who take full
+responsibility for the accuracy and content of this work.
+
+\section*{Acknowledgements}
+
+This work is partly supported by the National Natural Science Foundation of China (No.12371354, W2521102), the Montenegrin-Chinese Science and Technology Cooperation Project (No.4-3)  and  the Science and Technology Commission of Shanghai Municipality (No.25LN3200600).
+
+\begin{thebibliography}{9}
+
+\bibitem{AKP}
+A. Abiad, H. Kumar, and S. Pragada,
+\emph{Localization of the Caro--Wei bound and its applications to bipartiteness},
+\href{https://arxiv.org/abs/2609.00210}{arXiv:2609.00210}, 2026.
+
+\bibitem{BCLNV}
+J. Balogh, F.~C. Clemen, B. Lidick\'y, S. Norin, and J. Volec,
+\emph{The spectrum of triangle-free graphs},
+SIAM J. Discrete Math. \textbf{37} (2023), 1173--1179.
+\href{https://doi.org/10.1137/22M150767X}{doi:10.1137/22M150767X}.
+
+\bibitem{Brandt}
+S. Brandt,
+\emph{The local density of triangle-free graphs},
+Discrete Math. \textbf{183} (1998), 17--25.
+\href{https://doi.org/10.1016/S0012-365X(97)00074-5}{doi:10.1016/S0012-365X(97)00074-5}.
+
+\bibitem{CCZ}
+D. Cai, Z. Chen, and X.-D. Zhang,
+\emph{A sharp bound for the least signless Laplacian eigenvalue of
+triangle-free graphs},
+\href{https://arxiv.org/abs/2610.14503v1}{arXiv:2610.14503v1}, 2026.
+
+\bibitem{CCZ-revised}
+\begingroup
+\raggedright
+D. Cai, Z. Chen, and X.-D. Zhang,
+\emph{A sharp bound for the least signless Laplacian eigenvalue of
+triangle-free graphs},
+revised manuscript with the equality characterization, 2026.\newline
+\url{https://github.com/Diudiutse/triangle-free-signless-laplacian/blob/main/paper/main.pdf}.
+\par
+\endgroup
+
+\bibitem{Csikvari}
+P. Csikv\'ari,
+\emph{Note on the sum of the smallest and largest eigenvalues of a triangle-free graph},
+Linear Algebra Appl. \textbf{650} (2022), 92--97.
+\href{https://doi.org/10.1016/j.laa.2022.06.004}{doi:10.1016/j.laa.2022.06.004}.
+
+\bibitem{Yip}
+F. Yip,
+\emph{On the sum of the largest and smallest eigenvalues of graphs with high odd girth},
+Linear Algebra Appl. \textbf{736} (2026), 1--12.
+\href{https://doi.org/10.1016/j.laa.2026.01.027}{doi:10.1016/j.laa.2026.01.027}.
+
+\end{thebibliography}
+\end{document}
